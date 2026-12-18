@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🔐 Password Generator</h1>
+
+        <p class="subtitle">
+            Create a strong and secure password instantly.
+        </p>
+
+        <form method="POST">
+
+            <div class="section">
+
+                <label for="length">
+                    Password Length
+                </label>
+
+                <input
+                    type="number"
+                    id="length"
+                    name="length"
+                    min="4"
+                    max="100"
+                    value="{{ length }}"
+                >
+
+            </div>
+
+
+            <div class="section">
+
+                <h3>Password Options</h3>
+
+                <label class="checkbox">
+                    <input
+                        type="checkbox"
+                        name="uppercase"
+                        {% if use_uppercase %}checked{% endif %}
+                    >
+                    Uppercase Letters (A-Z)
+                </label>
+
+                <label class="checkbox">
+                    <input
+                        type="checkbox"
+                        name="lowercase"
+                        {% if use_lowercase %}checked{% endif %}
+                    >
+                    Lowercase Letters (a-z)
+                </label>
+
+                <label class="checkbox">
+                    <input
+                        type="checkbox"
+                        name="numbers"
+                        {% if use_numbers %}checked{% endif %}
+                    >
+                    Numbers (0-9)
+                </label>
+
+                <label class="checkbox">
+                    <input
+                        type="checkbox"
+                        name="symbols"
+                        {% if use_symbols %}checked{% endif %}
+                    >
+                    Special Characters (!@#$%)
+                </label>
+
+            </div>
+
+
+            {% if error %}
+
+                <div class="error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            <button type="submit">
+                Generate Password
+            </button>
+
+        </form>
+
+
+        {% if password %}
+
+        <div class="result">
+
+            <h3>Your Generated Password</h3>
+
+            <div class="password-box">
+
+                <input
+                    type="text"
+                    id="password"
+                    value="{{ password }}"
+                    readonly
+                >
+
+                <button
+                    type="button"
+                    onclick="copyPassword()"
+                    class="copy-button"
+                >
+                    📋 Copy
+                </button>
+
+            </div>
+
+            <p id="copy-message"></p>
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="info">
+
+            <h3>🔒 Security</h3>
+
+            <p>
+                Passwords are generated locally using Python's
+                cryptographically secure
+                <strong>secrets</strong> module.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function copyPassword() {
+
+            const password =
+                document.getElementById("password").value;
+
+            navigator.clipboard.writeText(password)
+                .then(function () {
+
+                    document.getElementById("copy-message")
+                        .innerText =
+                        "✓ Password copied to clipboard!";
+
+                })
+                .catch(function () {
+
+                    document.getElementById("copy-message")
+                        .innerText =
+                        "Unable to copy password.";
+
+                });
+        }
+
+    </script>
+
+</body>
+
+</html>
